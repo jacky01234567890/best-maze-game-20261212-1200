@@ -1,0 +1,220 @@
+/* Lantern Cartographer — page chrome: a cartographer's desk at night.
+   The board itself is drawn on canvas; this sheet styles the side panel,
+   the parchment HUD, and the title / complete / game-over screens. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background:
+    radial-gradient(1100px 700px at 68% 42%, #16303c 0%, #0b1a26 55%, #060f18 100%);
+  color: #f2e3c2;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#stage {
+  display: flex;
+  width: 1280px;
+  height: 720px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(242, 227, 194, 0.14);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0d1d2a;
+}
+
+/* ---------- side panel ---------- */
+
+#panel {
+  width: 340px;
+  flex: 0 0 340px;
+  padding: 16px 22px 12px;
+  background: linear-gradient(180deg, #132635 0%, #0e1f2e 60%, #0b1a28 100%);
+  border-right: 1px solid rgba(242, 227, 194, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+#brand { display: flex; gap: 14px; align-items: center; }
+
+#brand-lantern {
+  width: 46px; height: 58px; flex: 0 0 46px;
+  border-radius: 8px 8px 12px 12px;
+  background:
+    radial-gradient(circle at 50% 58%, #fff3c4 0 18%, #ffd76a 34%, #e89b2e 58%, rgba(232, 155, 46, 0) 78%),
+    linear-gradient(180deg, #2a1c10, #17100a);
+  border: 2px solid #6b4a22;
+  box-shadow: 0 0 26px rgba(255, 190, 80, 0.55), inset 0 0 0 3px rgba(0,0,0,0.35);
+  position: relative;
+}
+#brand-lantern::before {
+  content: ""; position: absolute; left: 50%; top: -11px;
+  width: 18px; height: 11px; transform: translateX(-50%);
+  border: 3px solid #6b4a22; border-bottom: none; border-radius: 12px 12px 0 0;
+}
+
+#brand h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 29px; line-height: 1.04; letter-spacing: 0.4px;
+  color: #f7ead0; font-weight: 700;
+}
+#brand-sub { font-size: 12.5px; letter-spacing: 2.2px; text-transform: uppercase; color: #c9a86a; margin-top: 4px; }
+
+#level-line {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-top: 1px solid rgba(242, 227, 194, 0.18);
+  border-bottom: 1px solid rgba(242, 227, 194, 0.18);
+  padding: 8px 2px;
+}
+#level-name { font-family: Georgia, serif; font-size: 17px; color: #f7ead0; }
+#level-of { font-size: 13px; color: #c9a86a; letter-spacing: 1px; }
+
+#stats { display: flex; gap: 10px; }
+.stat {
+  flex: 1; text-align: center;
+  background: rgba(242, 227, 194, 0.06);
+  border: 1px solid rgba(242, 227, 194, 0.14);
+  border-radius: 8px; padding: 7px 0 8px;
+}
+.stat-label { display: block; font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; color: #c9a86a; }
+.stat-value { display: block; font-size: 24px; font-weight: 700; color: #fff6dd; font-variant-numeric: tabular-nums; margin-top: 1px; }
+
+#oil-row { display: flex; align-items: center; gap: 10px; }
+#oil-label { font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; color: #c9a86a; white-space: nowrap; }
+#oil-track {
+  flex: 1; height: 14px; border-radius: 7px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(242, 227, 194, 0.25);
+  overflow: hidden;
+}
+#oil-fill {
+  height: 100%; width: 100%; border-radius: 7px;
+  background: linear-gradient(90deg, #e89b2e, #ffd76a);
+  box-shadow: 0 0 12px rgba(255, 190, 80, 0.8);
+  transition: width 0.25s linear;
+}
+#oil-fill.low { background: linear-gradient(90deg, #b33a26, #e86a2e); }
+#oil-secs { font-size: 14px; font-weight: 700; color: #fff6dd; font-variant-numeric: tabular-nums; min-width: 38px; text-align: right; }
+
+#kit-row { display: flex; gap: 10px; align-items: stretch; }
+.kit {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: rgba(242, 227, 194, 0.06);
+  border: 1px solid rgba(242, 227, 194, 0.14);
+  border-radius: 8px; padding: 6px 0;
+  font-size: 17px; font-weight: 700; color: #fff6dd;
+}
+.kit-icon { width: 20px; height: 20px; display: inline-block; position: relative; }
+.kit-key::before {
+  content: ""; position: absolute; left: 1px; top: 5px;
+  width: 10px; height: 10px; border: 3px solid #ffd76a; border-radius: 50%;
+}
+.kit-key::after {
+  content: ""; position: absolute; left: 12px; top: 9px;
+  width: 8px; height: 3px; background: #ffd76a;
+  box-shadow: 5px 4px 0 -1px #ffd76a;
+}
+.kit-compass { border: 2px solid #9fd8c9; border-radius: 50%; }
+.kit-compass::before {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 3px; height: 13px; transform: translate(-50%, -50%) rotate(35deg);
+  background: linear-gradient(180deg, #e86a2e 50%, #9fd8c9 50%);
+  border-radius: 2px;
+}
+.kit-thread::before {
+  content: ""; position: absolute; left: 0; top: 9px; width: 20px; height: 3px;
+  background: repeating-linear-gradient(90deg, #ffd76a 0 4px, transparent 4px 8px);
+  border-radius: 2px;
+}
+#kit-thread-state { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+#mute-btn {
+  width: 44px; border-radius: 8px; cursor: pointer;
+  background: rgba(242, 227, 194, 0.06);
+  border: 1px solid rgba(242, 227, 194, 0.14);
+  color: #ffd76a; font-size: 19px;
+}
+#mute-btn.off { color: #7a6a4d; text-decoration: line-through; }
+
+#map-wrap { text-align: center; }
+#map-title { font-family: Georgia, serif; font-size: 15px; color: #f7ead0; margin-bottom: 6px; }
+#map-title span { color: #c9a86a; font-size: 12.5px; font-style: italic; }
+#minimap {
+  width: 242px; height: 242px;
+  background: #e8d9b0;
+  border: 2px solid #6b4a22; border-radius: 6px;
+  box-shadow: inset 0 0 24px rgba(107, 74, 34, 0.45), 0 4px 14px rgba(0,0,0,0.4);
+}
+
+#message {
+  min-height: 20px; text-align: center;
+  font-family: Georgia, serif; font-style: italic; font-size: 15.5px; color: #ffd76a;
+}
+
+#controls-hint { margin-top: auto; text-align: center; font-size: 12.5px; color: #a8b8c4; line-height: 1.65; }
+#controls-hint b { color: #f2e3c2; }
+
+/* ---------- board + screens ---------- */
+
+#board-wrap { position: relative; flex: 1; background: #08131d; }
+#game { display: block; width: 940px; height: 720px; cursor: pointer; }
+
+#screen {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(640px 460px at 50% 46%, rgba(6, 14, 22, 0.42), rgba(6, 14, 22, 0.78));
+}
+#screen.hidden { display: none; }
+
+.card {
+  width: 560px; text-align: center;
+  background: linear-gradient(180deg, rgba(19, 38, 53, 0.94), rgba(11, 26, 40, 0.96));
+  border: 1px solid rgba(242, 227, 194, 0.35);
+  border-radius: 14px;
+  padding: 34px 44px 30px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6), 0 0 44px rgba(255, 190, 80, 0.12);
+}
+.card .eyebrow { font-size: 12px; letter-spacing: 3.5px; text-transform: uppercase; color: #c9a86a; }
+.card h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 46px; line-height: 1.08; color: #f7ead0; margin: 8px 0 10px;
+}
+.card p.lede { font-size: 16.5px; line-height: 1.55; color: #d8e2ea; }
+.card p.lede b { color: #ffd76a; }
+
+.card .howto {
+  display: flex; gap: 12px; margin: 20px 0 4px; text-align: left;
+}
+.card .howto div {
+  flex: 1; background: rgba(242, 227, 194, 0.06);
+  border: 1px solid rgba(242, 227, 194, 0.15); border-radius: 9px;
+  padding: 10px 12px; font-size: 13px; line-height: 1.5; color: #c8d4de;
+}
+.card .howto b { display: block; color: #ffd76a; font-size: 13.5px; margin-bottom: 2px; }
+
+.big-btn {
+  margin-top: 22px; cursor: pointer;
+  font-family: Georgia, serif; font-size: 20px; font-weight: 700; letter-spacing: 0.6px;
+  color: #2a1c08;
+  background: linear-gradient(180deg, #ffe29a, #f0b84e);
+  border: 1px solid #8a6224; border-radius: 10px;
+  padding: 13px 42px;
+  box-shadow: 0 6px 22px rgba(240, 184, 78, 0.4);
+}
+.big-btn:hover { filter: brightness(1.07); }
+.card .fineprint { margin-top: 14px; font-size: 12.5px; color: #8fa3b3; }
+
+.stars { font-size: 52px; letter-spacing: 10px; color: #ffd76a; text-shadow: 0 0 22px rgba(255, 190, 80, 0.65); line-height: 1.1; }
+.stars .dim { color: #43566a; text-shadow: none; }
+
+.result-grid { display: flex; gap: 12px; margin-top: 18px; }
+.result-grid div {
+  flex: 1; background: rgba(242, 227, 194, 0.06);
+  border: 1px solid rgba(242, 227, 194, 0.15); border-radius: 9px; padding: 10px 0;
+}
+.result-grid span { display: block; font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; color: #c9a86a; }
+.result-grid b { display: block; font-size: 25px; color: #fff6dd; margin-top: 2px; font-variant-numeric: tabular-nums; }
