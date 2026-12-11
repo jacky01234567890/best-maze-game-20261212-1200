@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Cartographer — a maze of hedges and lamplight</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <aside id="panel">
+    <div id="brand">
+      <div id="brand-lantern" aria-hidden="true"></div>
+      <div>
+        <h1>Lantern<br>Cartographer</h1>
+        <p id="brand-sub">chart the hedge labyrinth</p>
+      </div>
+    </div>
+
+    <div id="level-line">
+      <span id="level-name">Level 1 · First Hedge</span>
+      <span id="level-of">1 / 6</span>
+    </div>
+
+    <div id="stats">
+      <div class="stat">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="stat-time">0:00</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Steps</span>
+        <span class="stat-value" id="stat-steps">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Par</span>
+        <span class="stat-value" id="stat-par">1:00</span>
+      </div>
+    </div>
+
+    <div id="oil-row">
+      <span id="oil-label">Lantern oil</span>
+      <div id="oil-track"><div id="oil-fill"></div></div>
+      <span id="oil-secs">90s</span>
+    </div>
+
+    <div id="kit-row">
+      <div class="kit" id="kit-keys" title="Brass keys">
+        <span class="kit-icon kit-key"></span><span id="kit-keys-n">0</span>
+      </div>
+      <div class="kit" id="kit-compass" title="Compass pulses (Space)">
+        <span class="kit-icon kit-compass"></span><span id="kit-compass-n">2</span>
+      </div>
+      <div class="kit" id="kit-thread" title="Golden thread (T)">
+        <span class="kit-icon kit-thread"></span><span id="kit-thread-state">on</span>
+      </div>
+      <button id="mute-btn" type="button" title="Sound on/off (M)">♪</button>
+    </div>
+
+    <div id="map-wrap">
+      <div id="map-title">Your chart <span>— fills as you walk</span></div>
+      <canvas id="minimap" width="264" height="264"></canvas>
+    </div>
+
+    <p id="message" aria-live="polite"></p>
+
+    <div id="controls-hint">
+      <p><b>WASD / arrows</b> walk &nbsp;·&nbsp; <b>click</b> walk there</p>
+      <p><b>Space</b> compass pulse &nbsp;·&nbsp; <b>T</b> thread &nbsp;·&nbsp; <b>R</b> restart</p>
+    </div>
+  </aside>
+
+  <main id="board-wrap">
+    <canvas id="game" width="940" height="720"></canvas>
+    <div id="screen" class="hidden"></div>
+  </main>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
